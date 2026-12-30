@@ -60,6 +60,7 @@ select option{color:#1C1D1F}
 .lsw[aria-checked="true"]{background:#2F6FEB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat !important;box-shadow:none}
 .lrows > :last-child{padding-bottom:0 !important}
 .drow:not([hidden]) ~ .drow:not([hidden]){border-top:1px solid #EEEFF1}
+.drow:not([hidden]):not(.drow:not([hidden]) ~ .drow){padding-top:0 !important}
 .lhe:not(:has(> :not([hidden]))){display:none !important}
 .vpulse{animation:vpulse 1.6s ease-out infinite}
 @keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(47,111,235,.35)}100%{box-shadow:0 0 0 12px rgba(47,111,235,0)}}
@@ -110,10 +111,10 @@ select option{color:#1C1D1F}
 .ltip:hover,.ltip:focus-visible{color:#9A9EA6;outline:none}
 .ltip-b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:min(260px, 70vw);padding:8px 10px;border-radius:8px;background:#1C1D1F;color:#FFFFFF;font-size:12px;line-height:17px;font-weight:400;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;box-shadow:0 6px 20px rgba(16,17,19,.16);display:none;z-index:40;pointer-events:none}
 .ltip:hover .ltip-b,.ltip:focus .ltip-b{display:block}
-.ltip-h{width:24px;height:24px;margin:0 0 0 10px;position:relative;top:-3px}
+.ltip-h{width:24px;height:24px;margin:0 0 0 6px;position:relative;top:-5px}
 .ltip-h svg{width:20px;height:20px}
 .ltip-h .ltip-b{top:calc(100% + 8px);bottom:auto;max-width:min(320px, 80vw);padding:10px 12px;font-size:12px;line-height:18px;letter-spacing:0}
-@media (max-width: 600px){.ltip-h{position:static}.ltip-h .ltip-b{left:0;transform:none;top:calc(100% + 6px);max-width:100%;box-sizing:border-box}}
+@media (max-width: 600px){.ltip-h{position:static;margin-bottom:4px}.ltip-h .ltip-b{left:0;transform:none;top:calc(100% + 6px);max-width:100%;box-sizing:border-box}}
 .dzoom:not([hidden]){animation:dzoom .6s cubic-bezier(.45,0,.2,1)}
 @keyframes dzoom{from{transform:scale(.38);opacity:.35}to{transform:none;opacity:1}}
 [data-reveal="dash"].dzoom:not([hidden]){animation:dzin .32s cubic-bezier(.2,.8,.2,1)}
@@ -192,8 +193,7 @@ a[style*="height: 40px"],button[style*="height: 40px"],a[style*="height:40px"],b
 :has(> .srccap){flex-wrap:nowrap !important;align-items:flex-start !important}
 :has(> .srccap) > :not(.srccap){flex:1 1 auto;min-width:0}
 .srccap{flex:0 0 auto;max-width:45%;white-space:normal !important;text-align:right;justify-content:flex-end;align-items:flex-start !important;padding-top:3px}
-.srccap svg{flex:none;margin-top:3px}
-.srccap > span{text-align:left}
+.srccap svg{display:inline-block;vertical-align:-1px;margin-right:4px}
 @media (max-width: 600px){.srccap{max-width:40%}.cap-w{display:none}}
 .ctip{position:fixed;left:0;top:0;z-index:90;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#1C1D1F;color:#FFFFFF;font-size:12px;line-height:18px;white-space:nowrap;box-shadow:0 6px 20px rgba(16,17,19,.16);opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
 .ctip.on{opacity:1;visibility:visible}
@@ -206,11 +206,15 @@ a[style*="height: 40px"],button[style*="height: 40px"],a[style*="height:40px"],b
 @media (max-width: 600px){.lspeak{padding:16px !important}}
 @media (max-width: 600px){.dacts{width:100%}.dacts > *{flex:1 1 0;padding:0 12px !important}}
 .dcol>section:not([hidden]):not(:has(~ section:not([hidden]))){flex:1 1 auto}
-@media (max-width: 600px){[data-kshort]{font-size:22px !important;line-height:28px !important}.dprev [data-kshort]{font-size:28px !important;line-height:34px !important}}
+[data-kshort] .ks{display:none}@media (max-width: 600px){.ulong{display:none}[data-kshort] .kl{display:none}[data-kshort] .ks{display:inline}[data-kshort]{font-size:22px !important;line-height:28px !important}.dprev [data-kshort]{font-size:28px !important;line-height:34px !important}}
 .srccap.src-off{display:none !important}
 @media (max-width: 900px){.lside{margin-top:-8px !important}.lwrap{row-gap:24px !important}}
 .tipw{white-space:nowrap}
 .tipw .ltip-b{white-space:normal}
+.tipw .ltip:not(.ltip-h){top:-1px}
+main label:has(input, select, textarea) > span:first-child{line-height:20px}
+:has(> .ltitle-row){margin-bottom:8px}
+@media (hover: hover) and (pointer: fine) and (min-width: 601px){.dcol>section .dedit{opacity:0;transition:opacity .15s ease}.dcol>section:hover .dedit,.dcol>section:focus-within .dedit{opacity:1}}
 [style*="inline-flex"]:has(> .tipw),[style*="display:flex"]:has(> .tipw),[style*="display: flex"]:has(> .tipw){display:block !important}
 :has(> .tipw) > i{display:inline-block;vertical-align:middle}
 /* one field alone takes half the row, like each field of a pair; on phones every field is full width */
@@ -304,8 +308,8 @@ body:has(.vlisten:not([hidden])) .lprog-b button,body:has(.vlisten:not([hidden])
 <h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.035em">Invite sent to Priya</h1>
 <p style="margin: 0; font-size: 14px; line-height: 22px; color: #6F737B">We’ll email you when she’s done. You can still fill it in yourself at any time.</p>
 </div>
-<div style="display:flex;flex-direction:column"><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#EEF3FE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span style="font-size:14px;font-weight:500;color:#1C1D1F">Invite sent to Priya Shah</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:#2F6FEB;font-size:12px;font-weight:500;white-space:nowrap"><svg stroke-linecap="round" stroke-linejoin="round" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sent</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">priya@lumenanalytics.com · works for 14 days</span></div><div aria-hidden="true" style="width:1.5px;height:10px;margin-left:28px;background:#D3D5DA"></div><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#EEF3FE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span><span style="font-size:14px;font-weight:500;color:#1C1D1F">Priya fills in what she knows</span><span style="margin-left:auto;color:#2F6FEB;font-size:12px;font-weight:500;white-space:nowrap">Next</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">Your documents, about you, income, assets and debts. She marks what she’s not sure about.</span></div><div aria-hidden="true" style="width:1.5px;height:10px;margin-left:28px;background:#D3D5DA"></div><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#F4F4F5;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F737B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span style="font-size:14px;font-weight:500;color:#1C1D1F">You get an email when she’s done</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">You answer what she wasn’t sure about, add your goals and send it to Sarah.</span></div></div>
-<div class="lacts" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-bottom:64px"><a href="LiteDUpload.dc.html"  style="height:40px;box-sizing:border-box;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius: 10px;background:#FFFFFF;color:#1C1D1F;border:1px solid #DCDDE1;box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer">Fill it in myself</a><a href="LiteDDelegate.dc.html"  style="height:40px;box-sizing:border-box;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius: 10px;background:#FFFFFF;color:#1C1D1F;border:1px solid #DCDDE1;box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer">Change what Priya can see</a></div>
+<div style="display:flex;flex-direction:column"><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#EEF3FE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span style="font-size:14px;line-height:20px;font-weight:500;color:#1C1D1F">Invite sent to Priya Shah</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:#2F6FEB;font-size:12px;font-weight:500;white-space:nowrap"><svg stroke-linecap="round" stroke-linejoin="round" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sent</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">priya@lumenanalytics.com · works for 14 days</span></div><div aria-hidden="true" style="width:1.5px;height:10px;margin-left:28px;background:#D3D5DA"></div><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#EEF3FE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span><span style="font-size:14px;line-height:20px;font-weight:500;color:#1C1D1F">Priya fills in what she knows</span><span style="margin-left:auto;color:#2F6FEB;font-size:12px;font-weight:500;white-space:nowrap">Next</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">Your documents, about you, income, assets and debts. She marks what she’s not sure about.</span></div><div aria-hidden="true" style="width:1.5px;height:10px;margin-left:28px;background:#D3D5DA"></div><div style="background:#FFFFFF;border:1px solid #E6E7EA;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:#F4F4F5;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6F737B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span style="font-size:14px;line-height:20px;font-weight:500;color:#1C1D1F">You get an email when she’s done</span></div><span style="padding-left:38px;font-size:12px;line-height:18px;color:#6F737B">You answer what she wasn’t sure about, add your goals and send it to Sarah.</span></div></div>
+<div class="lacts" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-bottom:64px"><a href="LiteDUpload.dc.html"  style="height:40px;box-sizing:border-box;padding:0 20px;display:inline-flex;align-items:center;gap:8px;border-radius: 10px;background:#FFFFFF;color:#1C1D1F;border:1px solid #DCDDE1;box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer">Fill it in myself</a><a href="LiteDDelegate.dc.html"  style="height:40px;box-sizing:border-box;padding:0 20px;display:inline-flex;align-items:center;gap:8px;border-radius: 10px;background:#FFFFFF;color:#1C1D1F;border:1px solid #DCDDE1;box-shadow:0 1px 2px rgba(16,24,40,.05);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer">Change what Priya can see</a></div>
 <div style="position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px clamp(20px, 4vw, 56px);background:#EFEEEA;border-top:1px dashed #C9C8C2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><span class="mono" style="font-size:12px;color:#6F737B">Prototype · next screen</span><a href="LiteDAssistStart.dc.html" style="font-size:14px;font-weight:600;color:#1C1D1F;text-decoration:none">Switch to Priya: what she sees <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; vertical-align: -0.125em"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </main>
 </div>
@@ -463,13 +467,13 @@ class Component extends DCLogic {
       q('[data-mirror]').forEach(function(el){
         var g = el.getAttribute('data-mirror'), v = val(g, el);
         vals[g] = v;
-        el.textContent = v ? v + (el.getAttribute('data-sfx') || '') : 'Not yet';
+        el.textContent = v ? v + (/^(Discuss with|Not sure)/.test(v) ? '' : (el.getAttribute('data-sfx') || '')) : 'Not yet';
         el.style.color = v ? '' : '#9A9EA6';
       });
       q('[data-mrow]').forEach(function(row){ var ms = row.querySelectorAll('[data-mirror]:not([data-norow])'); if (!ms.length) return; var any = false; for (var i = 0; i < ms.length; i++) if (vals[ms[i].getAttribute('data-mirror')]) any = true; row.hidden = !any && !ck(row.getAttribute('data-mck')); });
       q('[data-msrc]').forEach(function(s){ var g = s.getAttribute('data-msrc'); s.hidden = LV.live ? !(UPL && vals[g] && vals[g] === s.getAttribute('data-mdoc')) : !s.hasAttribute('data-cshow'); });
       q('[data-mseg]').forEach(function(s){ var r = lohi(vals[s.getAttribute('data-mseg')]); var mid = r ? (r[0] + r[1]) / 2 / 1e3 : 0; s.hidden = !mid; if (mid) s.style.flex = mid + ' 0 0'; });
-      q('[data-msum]').forEach(function(s){ var lo = 0, hi = 0; s.getAttribute('data-msum').split('|').forEach(function(g){ var r = lohi(vals[g]); if (r) { lo += r[0]; hi += r[1]; } }); s.textContent = rng(lo, hi); s.style.color = hi ? '' : '#9A9EA6'; });
+      q('[data-msum]').forEach(function(s){ var lo = 0, hi = 0; s.getAttribute('data-msum').split('|').forEach(function(g){ var r = lohi(vals[g]); if (r) { lo += r[0]; hi += r[1]; } }); s.textContent = (!hi && s.hasAttribute('data-kshort')) ? 'Not yet' : rng(lo, hi); s.style.color = hi ? '' : '#9A9EA6'; });
       q('[data-mph]').forEach(function(s){ s.hidden = !!(s.parentElement && s.parentElement.querySelector('[data-mrow]:not([hidden])')); });
       q('[data-mdonut]').forEach(function(d){
         var cols = d.getAttribute('data-mcols').split(','), mids = d.getAttribute('data-mdonut').split(';').map(function(s){ var t = 0; s.split('|').forEach(function(g){ var r = lohi(vals[g]); if (r) t += (r[0] + r[1]) / 2; }); return t; });
@@ -592,7 +596,7 @@ class Component extends DCLogic {
       var miss = [];
       links.forEach(function(a, i){
         var m = a.querySelector('.lstep-m'); if (m && a._m0 === undefined) a._m0 = m.textContent;
-        if (i === ci) return;
+        if (i === ci) { if (m) m.textContent = now === 'f' ? 'Done' : a._m0; return; }   // minutes only while a step has no answers
         var opt = a.hasAttribute('data-opt'), f = st[a.getAttribute('href')] === 'f' || (opt && UPL), skip = i < ci && !f && !opt;
         var soft = a.hasAttribute('data-soft'), oskip = opt && i < ci && !f;   // documents not uploaded: skipped, but optional, so grey and not in the alert
         a.classList.toggle('lstep-miss', skip && !soft); a.classList.toggle('lstep-soft', skip && soft); a.classList.toggle('lstep-ok', f && !skip); a.classList.toggle('lstep-oskip', oskip);
@@ -651,7 +655,7 @@ class Component extends DCLogic {
       persist();
       if (q('[data-mirror]').length) mirror();
       stepTrack();
-      q('[data-kshort]').forEach(function(s){ s.textContent = s.textContent.replace(/^Under \$/, '<$'); });
+      q('[data-kshort]').forEach(function(s){ if (!s.children.length && /^Under \$/.test(s.textContent)) s.innerHTML = s.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/^Under \$/, '<span class="kl">Under </span><span class="ks">&lt;</span>$'); });
     }
     function vplay(box){
       (box._vt || []).forEach(clearTimeout); box._vt = [];
@@ -734,7 +738,7 @@ class Component extends DCLogic {
       setHidden(b.getAttribute('data-reveals'), false);
       recalc();
     };
-    if (q('[data-reset-store]').length && !LV.nav && !LV.reload) { try { window.localStorage.removeItem(SK); window.localStorage.removeItem('halden-upload'); window.localStorage.removeItem('halden-steps'); } catch (e) {} UPL = false; }
+    if (q('[data-reset-store]').length && LV.live) { try { window.localStorage.removeItem(SK); window.localStorage.removeItem('halden-upload'); window.localStorage.removeItem('halden-steps'); } catch (e) {} UPL = false; }
     if (UPL && q('[data-on-upload]').length) docFill();
     if (UPL) q('[data-on-upload]').forEach(function(el){ setHidden(el.getAttribute('data-hides'), true); setHidden(el.getAttribute('data-reveals'), false); var ck = el.getAttribute('data-check'); if (ck) ck.split(' ').forEach(function(k){ q('[data-key="' + k + '"]').forEach(function(n){ n.setAttribute('aria-checked', 'true'); }); }); });
     if (PERSIST && LV.live) restore();
