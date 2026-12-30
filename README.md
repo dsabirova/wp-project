@@ -19,5 +19,8 @@ Static HTML, no build step and no dependencies. Open `index.html` in a browser, 
 - `index.html`: the start page.
 - `LiteD*.dc.html`: the pages of the flow.
 - `sarah.jpg`: the advisor's photo.
+- `vercel.json`: tells search engines not to index the site when it runs on Vercel.
+
+Every page also carries a `noindex` tag, so the prototype stays out of search results wherever it is hosted.
 
 Answers stay in the browser while you click through. Opening the start page in a new tab clears them.
